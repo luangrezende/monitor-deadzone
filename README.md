@@ -6,9 +6,13 @@ Hide dead pixel columns on the left and right edges of a monitor by shrinking th
 
 Windows, the taskbar, maximized windows, full-screen games and the mouse all stop before the bars, so nothing ends up under the dead line.
 
+## Download
+
+Get `MonitorDeadzone.exe` from the [latest release](https://github.com/luangrezende/monitor-deadzone/releases/latest). It is a single file with .NET included, for 64-bit Windows 10 or 11 with an NVIDIA GPU. Put it in a folder where it can stay (the start-with-Windows entry points to it) and run it. The exe is not signed, so Windows SmartScreen may ask you to confirm the first time (**More info → Run anyway**).
+
 ## Quick start
 
-Needs Windows 10 or 11, an NVIDIA GPU with its driver, and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+To build from source you need Windows 10 or 11, an NVIDIA GPU with its driver, and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```bat
 run.cmd
