@@ -20,7 +20,7 @@ This builds the app, installs it to `%LOCALAPPDATA%\Programs\MonitorDeadzone` an
 2. Click the first good column just past the dead line on each side, then press **Enter**. The wider side is used for both bars.
 3. Fine-tune with the slider or the − / + buttons and click **Apply**. **Full screen** removes the bars.
 
-The app keeps running in the notification area. By default it starts with Windows, minimized to the tray, and puts the bars back if a driver update or a game resets the resolution. Both options can be turned off in the window. The interface is in English and Portuguese.
+The app keeps running in the notification area. By default it starts with Windows, minimized to the tray, and puts the bars back if a driver update or a game resets the resolution. Both options can be turned off in the window. The interface opens in Portuguese and can be switched to English.
 
 ## How it works
 

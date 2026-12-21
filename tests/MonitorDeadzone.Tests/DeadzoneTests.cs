@@ -81,6 +81,9 @@ public class AppSettingsTests
     }
 
     [Fact]
+    public void New_settings_default_to_portuguese() => Assert.Equal("pt", new AppSettings().Language);
+
+    [Fact]
     public void Every_string_exists_in_both_languages() =>
         Assert.Equal(Loc.Pt.Keys.Order(), Loc.En.Keys.Order());
 }
