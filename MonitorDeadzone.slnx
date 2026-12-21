@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MonitorDeadzone/MonitorDeadzone.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MonitorDeadzone.Tests/MonitorDeadzone.Tests.csproj" />
+  </Folder>
+</Solution>

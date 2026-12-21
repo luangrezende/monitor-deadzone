@@ -1,0 +1,89 @@
+<Window x:Class="MonitorDeadzone.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:MonitorDeadzone.Core"
+        Title="{Binding [AppTitle], Source={x:Static core:Loc.Instance}}"
+        Icon="Assets/app.ico"
+        Width="520" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="28,20,28,24">
+        <TextBlock Text="{Binding [AppTitle], Source={x:Static core:Loc.Instance}}"
+                   FontSize="24" FontWeight="SemiBold" />
+        <TextBlock x:Name="SubtitleText" Margin="0,4,0,20" Opacity="0.7" />
+
+        <!-- Monitor preview: bars drawn to scale over the native width. -->
+        <Border Height="220" CornerRadius="8" Background="#18808080" Padding="20,16">
+            <Viewbox Stretch="Uniform">
+                <StackPanel>
+                    <Border x:Name="Bezel" Width="384" Height="216" Background="#FF1B1B1B" CornerRadius="6" Padding="5">
+                        <Grid x:Name="Screen" ClipToBounds="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="LeftBarColumn" Width="0" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition x:Name="RightBarColumn" Width="0" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Grid.Column="0" Fill="Black" />
+                            <Border Grid.Column="1" Background="#FF2D6CB5">
+                                <TextBlock x:Name="UsableText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="White" FontSize="15" FontWeight="SemiBold" />
+                            </Border>
+                            <Rectangle Grid.Column="2" Fill="Black" />
+                            <!-- Dead pixel lines, shown at the screen edges. -->
+                            <Rectangle Grid.ColumnSpan="3" Width="1.2" HorizontalAlignment="Left" Margin="1,0,0,0" Fill="#FFE5484D" />
+                            <Rectangle Grid.ColumnSpan="3" Width="1.2" HorizontalAlignment="Right" Margin="0,0,1,0" Fill="#FFE5484D" />
+                        </Grid>
+                    </Border>
+                    <Rectangle Width="70" Height="10" Fill="#FF1B1B1B" />
+                    <Rectangle Width="130" Height="5" Fill="#FF1B1B1B" RadiusX="2" RadiusY="2" />
+                </StackPanel>
+            </Viewbox>
+        </Border>
+
+        <TextBlock Text="{Binding [SideLabel], Source={x:Static core:Loc.Instance}}"
+                   Margin="0,22,0,8" FontSize="15" FontWeight="SemiBold" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="SideSlider" VerticalAlignment="Center" Minimum="0" Maximum="200"
+                    IsSnapToTickEnabled="True" TickFrequency="1" SmallChange="1" LargeChange="10"
+                    ValueChanged="OnSliderChanged" AutomationProperties.Name="{Binding [SideLabel], Source={x:Static core:Loc.Instance}}" />
+            <Button Grid.Column="1" Content="−" Width="40" MinHeight="36" Margin="12,0,4,0" Click="OnMinus" AutomationProperties.Name="-1 px" />
+            <TextBox Grid.Column="2" x:Name="SideBox" Width="64" MinHeight="36" TextAlignment="Center"
+                     VerticalContentAlignment="Center" LostFocus="OnBoxCommit" KeyDown="OnBoxKeyDown"
+                     AutomationProperties.Name="{Binding [SideLabel], Source={x:Static core:Loc.Instance}}" />
+            <Button Grid.Column="3" Content="+" Width="40" MinHeight="36" Margin="4,0,8,0" Click="OnPlus" AutomationProperties.Name="+1 px" />
+            <TextBlock Grid.Column="4" Text="{Binding [Px], Source={x:Static core:Loc.Instance}}" VerticalAlignment="Center" Opacity="0.7" />
+        </Grid>
+        <TextBlock x:Name="StatusText" Margin="0,10,0,0" Opacity="0.8" TextWrapping="Wrap" />
+
+        <WrapPanel Margin="0,18,0,0">
+            <Button x:Name="ApplyButton" MinWidth="110" MinHeight="40" Margin="0,0,8,8" Padding="16,0"
+                    Style="{DynamicResource AccentButtonStyle}" IsDefault="True" Click="OnApply"
+                    Content="{Binding [Apply], Source={x:Static core:Loc.Instance}}" />
+            <Button x:Name="FullButton" MinHeight="40" Margin="0,0,8,8" Padding="16,0" Click="OnFull"
+                    Content="{Binding [Full], Source={x:Static core:Loc.Instance}}" />
+            <Button x:Name="FindButton" MinHeight="40" Margin="0,0,8,8" Padding="16,0" Click="OnFind"
+                    Content="{Binding [Find], Source={x:Static core:Loc.Instance}}" />
+        </WrapPanel>
+
+        <Separator Margin="0,14,0,14" />
+        <TextBlock Text="{Binding [Options], Source={x:Static core:Loc.Instance}}"
+                   Margin="0,0,0,6" FontSize="15" FontWeight="SemiBold" />
+        <CheckBox x:Name="StartWithWindowsBox" MinHeight="36" Click="OnStartWithWindows"
+                  Content="{Binding [StartWithWindows], Source={x:Static core:Loc.Instance}}" />
+        <CheckBox x:Name="AutoReapplyBox" MinHeight="36" Click="OnAutoReapply"
+                  Content="{Binding [AutoReapply], Source={x:Static core:Loc.Instance}}" />
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock Text="{Binding [Language], Source={x:Static core:Loc.Instance}}" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <ComboBox x:Name="LanguageBox" MinWidth="140" SelectionChanged="OnLanguage">
+                <ComboBoxItem Tag="pt" Content="Português" />
+                <ComboBoxItem Tag="en" Content="English" />
+            </ComboBox>
+        </StackPanel>
+    </StackPanel>
+</Window>
